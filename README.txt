@@ -1,9 +1,16 @@
 SMART WORKSHOP - automated production stations for Enshrouded
 ==============================================================
 Smart Workshop by MicDrop7
-Version 1.2.0 (tested on game build 26430625 / dedicated server build 26430253)
+Version 1.2.1 (tested on game 1.0.2.3: Steam build 27093864 / dedicated server build 27094742)
 
-What's new in 1.2.0
+What's new in 1.2.1
+  * Works with the Enshrouded update of 1 December 2026 (game 1.0.2.0) and the hotfix 1.0.2.3.
+    On that version 1.2.0 could only refill: the F6 menu was unavailable, recipes were not read from the game
+    (so nothing was planned) and finished items were not collected.
+  * Still works on the earlier game version: Smart Workshop picks the right game layout when it starts and
+    switches a feature off instead of guessing if neither matches.
+
+What was new in 1.2.0
   * Optional support for Kiln by Frostdev (a mod framework for Enshrouded): on a dedicated server that runs Kiln,
     Kiln can load Smart Workshop itself. It then hooks the game through Kiln, refills, stops, resumes and (on Kiln
     0.2.0-dev.29.17 or later) collects through Kiln's station service, and checks admins through Kiln's player
@@ -50,7 +57,7 @@ INSTALL - single player, or hosting a game for friends from your own PC
 Requires Ultimate ASI Loader (dinput8.dll in the Enshrouded folder; many mods already install it):
   https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases
 
-  1. Copy the "Scripts" folder from SmartWorkshop-1.2.0.zip into your Enshrouded folder
+  1. Copy the "Scripts" folder from SmartWorkshop-1.2.1.zip into your Enshrouded folder
      (e.g. ...\steamapps\common\Enshrouded\). You get:
         Enshrouded\Scripts\SmartWorkshop.asi
         Enshrouded\Scripts\SmartWorkshop\smart-workshop.ini
@@ -63,7 +70,7 @@ Requires Ultimate ASI Loader (dinput8.dll in the Enshrouded folder; many mods al
 INSTALL - dedicated server
 --------------------------
 The server needs the plugin (it does the work). Players only need it to use the F6 menu on that server.
-Use the server download (SmartWorkshop-server-1.2.0.zip). It contains one folder:
+Use the server download (SmartWorkshop-server-1.2.1.zip). It contains one folder:
      SmartWorkshop\SmartWorkshop.dll
      SmartWorkshop\smart-workshop.ini
      SmartWorkshop\README.txt
@@ -87,7 +94,7 @@ INSTALL - dedicated server with Kiln (optional)
 -----------------------------------------------
 For servers that already run Kiln by Frostdev (https://github.com/frostdev-ops/kiln), version 0.2.0-dev.29.15 or
 later. Kiln itself is not needed for Smart Workshop; use this only if your server has it.
-Use SmartWorkshop-server-kiln-1.2.0.zip. Unpack it into the server folder (where enshrouded_server.exe is):
+Use SmartWorkshop-server-kiln-1.2.1.zip. Unpack it into the server folder (where enshrouded_server.exe is):
      kiln\native\SmartWorkshop\SmartWorkshop.dll   (Kiln loads it)
      kiln\native\SmartWorkshop\native.json         (tells Kiln what it is)
      mods\SmartWorkshop\smart-workshop.ini         (settings and logs, as in the normal server install)
@@ -99,7 +106,7 @@ Use SmartWorkshop-server-kiln-1.2.0.zip. Unpack it into the server folder (where
      loader started (Scripts\SmartWorkshop.asi, or DLLMods\SmartWorkshop.dll and its chainloader.ini line).
   2. Restart the server. smart-workshop.log (in mods\SmartWorkshop\) then starts with
         Kiln <version> loads Smart Workshop: hooks through kiln.hooks, fill / stop / resume / collect through kiln.stations
-     and kiln\logs\kiln.log lists "native mod smart-workshop 1.2.0 loaded".
+     and kiln\logs\kiln.log lists "native mod smart-workshop 1.2.1 loaded".
   3. Players do not need Kiln. They install the normal download only if they want the F6 menu.
   To switch it off: put an empty file named .disabled into kiln\native\SmartWorkshop\ (or delete that folder)
   and restart.
@@ -110,7 +117,7 @@ Use SmartWorkshop-server-kiln-1.2.0.zip. Unpack it into the server folder (where
 INSTALL - with ShroudForge (players and servers)
 ------------------------------------------------
 ShroudForge installs its own dinput8.dll and winmm.dll, which replace Ultimate ASI Loader, so the normal download
-(Scripts\SmartWorkshop.asi) does not load with it. Use SmartWorkshop-shroudforge-1.2.0.zip instead. Unpack it into
+(Scripts\SmartWorkshop.asi) does not load with it. Use SmartWorkshop-shroudforge-1.2.1.zip instead. Unpack it into
 the game folder (where enshrouded.exe is) or the server folder (where enshrouded_server.exe is):
      mods\SmartWorkshop\SmartWorkshop.dll
      mods\SmartWorkshop\native-plugin.ini     (tells ShroudForge to load the DLL)
@@ -123,7 +130,7 @@ the game folder (where enshrouded.exe is) or the server folder (where enshrouded
   2. Start the game or server. ShroudForge's log (shroudforge\logs\) says
         Native DLL loaded ... mods\SmartWorkshop\SmartWorkshop.dll
      If ShroudForge's DLL Manager asks you to confirm SmartWorkshop.dll, allow it and restart.
-  3. smart-workshop.log in mods\SmartWorkshop\ starts with "Smart Workshop 1.2.0".
+  3. smart-workshop.log in mods\SmartWorkshop\ starts with "Smart Workshop 1.2.1".
 
 
 INSTALL - BisectHosting
